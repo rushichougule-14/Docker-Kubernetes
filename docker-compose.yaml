@@ -1,0 +1,25 @@
+services:
+  student-backend-api:
+    image: 207737143034.dkr.ecr.us-east-1.amazonaws.com/student-dashboard/api
+    container_name: student-backend-api
+    ports:
+      - "5200:8080"
+    depends_on:
+      - student-mongo
+
+  student-mongo:
+    image: mongo:7.0
+    container_name: student-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  student-dashboard-client:
+    image: 207737143034.dkr.ecr.us-east-1.amazonaws.com/student-dashboard/frontend
+    container_name: student-dashboard-client
+    ports:
+      - "8080:80"
+
+volumes:
+  mongo_data:

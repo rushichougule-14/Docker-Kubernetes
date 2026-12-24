@@ -1,0 +1,14 @@
+services:
+  student-backend-api:
+    environment:
+      MongoDbSettings__ConnectionString: mongodb://student-mongo:27017
+      MongoDbSettings__DatabaseName: studentdb
+      MongoDbSettings__CollectionName: students
+  
+  student-mongo:
+    restart: unless-stopped
+
+  student-dashboard-client:
+    restart: unless-stopped
+  
+ 
