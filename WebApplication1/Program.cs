@@ -26,7 +26,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AngularDevClient", policy =>
     {
         policy
-            .WithOrigins("http://localhost:8080")
+            .WithOrigins("http://a05e13b9b15e84909915312badb501f0-1935855267.us-east-1.elb.amazonaws.com:8080", "http://localhost:8080")
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
