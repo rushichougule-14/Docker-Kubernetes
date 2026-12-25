@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: student-dashboard-api
+  namespace: student-management
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: student-dashboard-api
+  template:
+    metadata:
+      labels:
+        app: student-dashboard-api
+    spec:
+      containers:
+        - name: student-backend-api
+          image: 207737143034.dkr.ecr.us-east-1.amazonaws.com/student-dashboard/api:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: MongoDbSettings__ConnectionString
+              value: mongodb://student-mongo:27017
+            - name: MongoDbSettings__DatabaseName
+              value: studentdb
+            - name: MongoDbSettings__CollectionName
+              value: students
+          
